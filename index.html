@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fivoplay</title><meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#000;--s:#141414;--s2:#1f1f1f;--y:#FFD60A;--o:#FF9500;--t:#f5f5f5;--m:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{padding:0 0 calc(92px + env(safe-area-inset-bottom,0px));min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px}.top img{width:34px;height:34px}.top h1{font-size:22px;font-weight:800;letter-spacing:.5px}.top h1 i{color:var(--y);font-style:normal}
+h2{font-size:17px;padding:20px 16px 10px;font-weight:700}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 118px;display:block}.grid .card{flex:none}.card p{font-weight:600;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card small{color:var(--m);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:0 16px}
+.poster{aspect-ratio:2/3;border-radius:14px;background:linear-gradient(160deg,var(--a),var(--b));position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px}
+.poster b{position:absolute;right:-6px;top:-18px;font-size:96px;line-height:1;opacity:.28;font-weight:900}
+.tag{background:var(--y);color:#000;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;position:relative}
+.hero{margin:0 16px;border-radius:22px;min-height:230px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(0deg,#000d 8%,#0000 70%),linear-gradient(135deg,var(--a),var(--b));position:relative;overflow:hidden}
+.hero h3{font-size:30px;line-height:1.05;font-weight:900;max-width:80%}.hero .m{color:#ddd;font-size:13px}
+.btn{background:var(--y);color:#000;font-weight:700;padding:11px 20px;border-radius:99px;display:inline-flex;gap:8px;align-items:center}
+.btn.g{background:#ffffff1f;color:var(--t)}.btns{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 14px;scrollbar-width:none}.chip{background:var(--s2);padding:8px 15px;border-radius:99px;white-space:nowrap;font-size:13px}.chip.on{background:var(--y);color:#000;font-weight:700}
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--y);border-radius:99px;display:flex;justify-content:space-around;padding:6px;z-index:5}
+nav a{color:#000;width:52px;height:46px;border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:600;gap:1px}nav a.on{background:#000;color:var(--y)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.in{width:calc(100% - 32px);margin:0 16px 14px;background:var(--s2);border:1px solid #333;border-radius:14px;padding:13px 15px;color:var(--t);font:inherit;outline:0}.in:focus{border-color:var(--y)}
+.empty{color:var(--m);padding:30px 24px;text-align:center}
+.ep{display:flex;gap:12px;align-items:center;margin:0 16px 10px;background:var(--s);border-radius:14px;padding:10px}.ep .th{width:84px;aspect-ratio:16/10;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}.ep div p{font-weight:600}.ep small{color:var(--m)}
+.bar{height:3px;background:#333;border-radius:3px;margin-top:6px}.bar i{display:block;height:100%;background:var(--y);border-radius:3px}
+.det{padding:0 16px}.det .meta{color:var(--m);margin:6px 0 12px}.det p.s{color:#ccc;margin:14px 0}
+.back{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;background:#0008;display:grid;place-items:center;font-size:20px;z-index:2}
+.pf{display:flex;flex-direction:column;align-items:center;padding:10px 16px}.pf img{width:84px;height:84px;border-radius:50%;background:#000;border:2px solid var(--y);padding:12px}
+.st{display:flex;gap:10px;margin:0 16px 8px}.st div{flex:1;background:var(--s);border-radius:14px;padding:14px;text-align:center}.st b{display:block;font-size:22px;color:var(--y)}
+.wp{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.wp video{width:100%;aspect-ratio:16/9;background:#000;margin-top:48px}
+.wp .bar2{display:flex;align-items:center;gap:10px;padding:10px 14px;position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0}
+.wp .info{padding:16px;overflow:auto}
+@media(min-width:600px){#app{max-width:560px;margin:auto}}
+</style></head><body><div id="app"></div><nav id="nav"></nav>
+<script>
+const V='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/',mp=n=>V+n+'.mp4';
+const LOGO='logo.png';
+const D=[
+{id:'bbb',t:'Big Buck Bunny',type:'film',g:['Animasi','Komedi'],y:2008,r:4.7,dur:'10 mnt',c1:'#2e7d32',c2:'#FFD60A',d:'Seekor kelinci raksasa yang tenang akhirnya kehabisan kesabaran terhadap tiga hewan pengerat yang usil.',eps:[{n:'Film',u:mp('BigBuckBunny')}]},
+{id:'sin',t:'Sintel',type:'film',g:['Fantasi','Aksi'],y:2010,r:4.6,dur:'15 mnt',c1:'#b71c1c',c2:'#FF9500',d:'Seorang gadis pemberani menempuh perjalanan jauh mencari naga kecil yang menjadi sahabatnya.',eps:[{n:'Film',u:mp('Sintel')}]},
+{id:'toS',t:'Tears of Steel',type:'film',g:['Sci-Fi','Aksi'],y:2012,r:4.4,dur:'12 mnt',c1:'#0d47a1',c2:'#FFD60A',d:'Sekelompok pejuang dan ilmuwan berusaha menyelamatkan dunia dari robot raksasa di Amsterdam.',eps:[{n:'Film',u:mp('TearsOfSteel')}]},
+{id:'eld',t:'Elephants Dream',type:'film',g:['Fantasi','Sci-Fi'],y:2006,r:4.1,dur:'11 mnt',c1:'#4a148c',c2:'#FF9500',d:'Dua orang menjelajahi mesin raksasa yang aneh dan penuh teka-teki.',eps:[{n:'Film',u:mp('ElephantsDream')}]},
+{id:'bul',t:'Jalan Bullrun',type:'film',g:['Petualangan','Dokumenter'],y:2015,r:4.2,dur:'1 mnt',c1:'#37474f',c2:'#FFD60A',d:'Video contoh perjalanan balap untuk menguji pemutar video.',eps:[{n:'Film',u:mp('WeAreGoingOnBullrun')}]},
+{id:'lgk',t:'Langit Kuning',type:'anime',g:['Aksi','Fantasi'],y:2024,r:4.8,dur:'4 episode',c1:'#e65100',c2:'#FFD60A',d:'Seorang pelajar menemukan cahaya yang mengubah langit kotanya. Data contoh untuk pengujian.',eps:[{n:'Cahaya Pertama',u:mp('Sintel')},{n:'Kota di Atas Awan',u:mp('BigBuckBunny')},{n:'Mesin Tua',u:mp('TearsOfSteel')},{n:'Mimpi Gajah',u:mp('ElephantsDream')}]},
+{id:'sak',t:'Sakura Circuit',type:'anime',g:['Sci-Fi','Drama'],y:2023,r:4.5,dur:'3 episode',c1:'#ad1457',c2:'#4a148c',d:'Robot dan manusia berbagi sekolah yang sama. Data contoh untuk pengujian.',eps:[{n:'Murid Baru',u:mp('TearsOfSteel')},{n:'Sirkuit Rahasia',u:mp('Sintel')},{n:'Festival Malam',u:mp('BigBuckBunny')}]},
+{id:'rng',t:'Ronin Neon',type:'anime',g:['Aksi','Petualangan'],y:2022,r:4.6,dur:'3 episode',c1:'#006064',c2:'#FF9500',d:'Samurai di kota neon mencari pedang yang hilang. Data contoh untuk pengujian.',eps:[{n:'Pedang Hilang',u:mp('Sintel')},{n:'Gang Neon',u:mp('ElephantsDream')},{n:'Duel Fajar',u:mp('TearsOfSteel')}]},
+{id:'kmi',t:'Kitsune Kafe',type:'anime',g:['Komedi','Drama'],y:2024,r:4.3,dur:'2 episode',c1:'#f57f17',c2:'#bf360c',d:'Rubah ramah membuka kafe di tengah hutan. Data contoh untuk pengujian.',eps:[{n:'Pelanggan Pertama',u:mp('BigBuckBunny')},{n:'Teh Spesial',u:mp('ElephantsDream')}]}
+];
+const $=s=>document.querySelector(s),by=id=>D.find(x=>x.id==id);
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=LS('fp_fav',[]),hist=LS('fp_hist',{}),uname=LS('fp_name','Penonton Fivoplay');
+const hl=()=>Object.values(hist).sort((a,b)=>b.ts-a.ts);
+const poster=i=>`<div class="poster" style="--a:${i.c1};--b:${i.c2}"><b>${i.t[0]}</b><span class="tag">${i.type=='anime'?'Anime':'Film'}</span></div>`;
+const card=i=>`<a class="card" href="#d-${i.id}">${poster(i)}<p>${i.t}</p><small>★ ${i.r}  ${i.y}</small></a>`;
+const row=(t,l)=>l.length?`<h2>${t}</h2><div class="row">${l.map(card).join('')}</div>`:'';
+const hdr=`<div class="top"><img src="${LOGO}" alt=""><h1>Fivo<i>play</i></h1></div>`;
+const ic={home:'<path d="M3 11l9-8 9 8v10H3z"/>',cat:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',fav:'<path d="M6 3h12v18l-6-4-6 4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>'};
+const tabs=[['home','Beranda','home'],['catalog','Katalog','cat'],['search','Cari','search'],['favs','Favorit','fav'],['profile','Profil','user']];
+let cat={t:'Semua',g:'Semua'};
+function nav(on){$('#nav').style.display=on?'none':'flex';$('#nav').innerHTML=tabs.map(([h,l,i])=>`<a href="#${h}" class="${on==h?'on':''}"><svg viewBox="0 0 24 24">${ic[i]}</svg>${l}</a>`).join('')}
+function home(){const f=D[5],h=hl();return hdr+`<a class="hero" href="#d-${f.id}" style="--a:${f.c1};--b:${f.c2}"><span class="tag" style="align-self:flex-start">Anime pilihan</span><h3>${f.t}</h3><div class="m">${f.g.join(', ')}  ★ ${f.r}</div><span class="btn" style="align-self:flex-start">▶ Tonton</span></a>`+
+(h.length?`<h2>Lanjutkan menonton</h2><div class="row">${h.slice(0,8).map(x=>{const i=by(x.id);return `<a class="card" style="flex-basis:150px" href="#w-${x.id}-${x.ep}">${poster(i)}<div class="bar"><i style="width:${Math.min(100,x.pos/x.dur*100||0)}%"></i></div><p>${i.t}</p></a>`}).join('')}</div>`:'')+
+row('Anime populer',D.filter(x=>x.type=='anime'))+row('Film pilihan',D.filter(x=>x.type=='film'))+row('Rating tertinggi',[...D].sort((a,b)=>b.r-a.r).slice(0,6))+row('Aksi',D.filter(x=>x.g.includes('Aksi')))}
+function catalog(){const gs=['Semua',...new Set(D.flatMap(x=>x.g))];const l=D.filter(x=>(cat.t=='Semua'||(cat.t=='Film')==(x.type=='film'))&&(cat.g=='Semua'||x.g.includes(cat.g)));
+return hdr+`<div class="chips">${['Semua','Film','Anime'].map(t=>`<button class="chip ${cat.t==t?'on':''}" data-t="${t}">${t}</button>`).join('')}</div><div class="chips">${gs.map(g=>`<button class="chip ${cat.g==g?'on':''}" data-g="${g}">${g}</button>`).join('')}</div>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="empty">Tidak ada judul untuk filter ini. Ubah genre atau jenis.</p>'}`}
+function search(){return hdr+`<input class="in" id="q" placeholder="Cari judul atau genre" autocomplete="off"><div id="res"></div>`}
+function res(q){q=q.trim().toLowerCase();const l=q?D.filter(x=>(x.t+x.g.join(' ')+x.type).toLowerCase().includes(q)):D;$('#res').innerHTML=l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="empty">Tidak ada hasil untuk "${q.replace(/[<>&]/g,'')}". Coba kata kunci lain.</p>`}
+function favsV(){const l=favs.map(by).filter(Boolean);return hdr+`<h2 style="padding-top:4px">Favorit saya</h2>`+(l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="empty">Belum ada favorit. Buka sebuah judul lalu ketuk Simpan.</p>')}
+function detail(id){const i=by(id);if(!i)return '<p class="empty">Judul tidak ditemukan.</p>';const f=favs.includes(id),h=hist[id];
+return `<div class="hero" style="--a:${i.c1};--b:${i.c2};border-radius:0 0 24px 24px;margin:0;min-height:280px"><a class="back" href="#home">‹</a><h3>${i.t}</h3><div class="m">${i.type=='anime'?'Anime':'Film'}  ${i.y}  ${i.dur}  ★ ${i.r}</div></div><div class="det"><div class="btns" style="margin-top:16px"><a class="btn" href="#w-${id}-${h?h.ep:0}">▶ ${h?'Lanjutkan':'Putar'}</a><button class="btn g" id="fv">${f?'✓ Tersimpan':'＋ Simpan'}</button></div><p class="meta">${i.g.join(', ')}</p><p class="s">${i.d}</p></div>`+
+(i.eps.length>1?`<h2>Daftar episode</h2>`+i.eps.map((e,k)=>{const w=h&&h.ep==k?h:null;return `<a class="ep" href="#w-${id}-${k}" style="--a:${i.c1};--b:${i.c2}"><span class="th">${k+1}</span><div style="flex:1"><p>${e.n}</p><small>Episode ${k+1}</small>${w?`<div class="bar"><i style="width:${Math.min(100,w.pos/w.dur*100||0)}%"></i></div>`:''}</div></a>`}).join(''):'')+row('Mungkin kamu suka',D.filter(x=>x.id!=id&&(x.type==i.type||x.g.some(g=>i.g.includes(g)))).slice(0,6))}
+function watch(id,k){const i=by(id),e=i&&i.eps[k];if(!e)return '<p class="empty">Video tidak ditemukan.</p>';const n=i.eps[k+1];
+return `<div class="wp"><div class="bar2"><a href="#d-${id}" class="btn g">‹ Kembali</a></div><video id="vd" src="${e.u}" controls autoplay playsinline></video><div class="info"><h2 style="padding:0">${i.t}</h2><p style="color:var(--m)">${i.type=='anime'?'Episode '+(k+1)+': ':''}${e.n}</p><p id="er" style="color:var(--o);margin-top:10px"></p>${n?`<p style="margin-top:14px"><a class="btn" href="#w-${id}-${k+1}">Episode berikutnya ›</a></p>`:''}</div></div>`}
+function bindWatch(id,k){const v=$('#vd');if(!v)return;const i=by(id);let last=0;const s=()=>{if(!v.duration)return;hist[id]={id,ep:k,pos:v.currentTime,dur:v.duration,ts:Date.now()};SV('fp_hist',hist)};
+v.onloadedmetadata=()=>{const h=hist[id];if(h&&h.ep==k&&h.pos>3&&h.pos<v.duration-5)v.currentTime=h.pos};
+v.ontimeupdate=()=>{if(Date.now()-last>3000){last=Date.now();s()}};v.onpause=s;
+v.onended=()=>{if(i.eps[k+1])location.hash=`w-${id}-${k+1}`};
+v.onerror=()=>{$('#er').textContent='Video gagal dimuat. Periksa koneksi internet lalu coba lagi.'}}
+function profile(){const h=hl();return hdr+`<div class="pf"><img src="${LOGO}" alt=""><input class="in" id="nm" value="${uname.replace(/"/g,'')}" style="text-align:center;margin:12px 0 0;width:240px" aria-label="Nama"></div><div class="st"><div><b>${favs.length}</b>Favorit</div><div><b>${h.length}</b>Ditonton</div></div><h2>Riwayat tontonan</h2>`+
+(h.length?h.map(x=>{const i=by(x.id);return `<a class="ep" href="#w-${x.id}-${x.ep}" style="--a:${i.c1};--b:${i.c2}"><span class="th">▶</span><div style="flex:1"><p>${i.t}</p><small>${i.type=='anime'?'Episode '+(x.ep+1):'Film'}  ${Math.round(x.pos/60*10)/10} mnt</small><div class="bar"><i style="width:${Math.min(100,x.pos/x.dur*100||0)}%"></i></div></div></a>`}).join('')+`<p style="padding:6px 16px"><button class="btn g" id="ch">Hapus riwayat</button></p>`:'<p class="empty">Belum ada tontonan. Putar sebuah video untuk mulai.</p>')}
+function route(){const h=location.hash.slice(1)||'home',[p,a,b]=h.split('-');let html,on=p;
+if(p=='home')html=home();else if(p=='catalog')html=catalog();else if(p=='search')html=search();else if(p=='favs')html=favsV();else if(p=='profile')html=profile();
+else if(p=='d'){html=detail(a);on='x'}else if(p=='w'){html=watch(a,+b||0);on='x'}else{html=home();on='home'}
+$('#app').innerHTML=html;nav(p=='w'?'w':on);if(p!='w')scrollTo(0,0);
+if(p=='w')bindWatch(a,+b||0);
+if(p=='search'){res('');$('#q').oninput=e=>res(e.target.value)}
+if(p=='catalog')document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.dataset.t)cat.t=c.dataset.t;else cat.g=c.dataset.g;route()});
+if(p=='d')$('#fv').onclick=()=>{favs=favs.includes(a)?favs.filter(x=>x!=a):[...favs,a];SV('fp_fav',favs);route()};
+if(p=='profile'){$('#nm').onchange=e=>{uname=e.target.value;SV('fp_name',uname)};const c=$('#ch');if(c)c.onclick=()=>{hist={};SV('fp_hist',hist);route()}}}
+addEventListener('hashchange',route);route();
+</script></body></html>
